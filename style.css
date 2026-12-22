@@ -1,0 +1,316 @@
+body{
+    grid-template-areas: 'container' 'footer';
+    background-image: url("Images/padarisland.png");
+    background-repeat: no-repeat;
+    background-position: center;
+    background-attachment: fixed; /*sets wether image scrolls w page or is fixed */
+    background-size: cover;
+    font-family:sans-serif,Arial, Helvetica;
+}
+
+/* The Sections parent of all div-container class
+dvh since mobile devices don't account for space taken uo my address bar vh is not 100% accurate 
+added both vh and dvh incase dvh is not supported*/
+/* use min-height so that section expands naturally based on */
+.sections{
+    display: flex;
+    flex-direction: column;
+    min-height: 100dvh; 
+    min-height: 100vh;
+    width: 100%;
+    justify-content: center;
+    align-items: center;
+}
+/* give each section a margin so that height does not overflow into one another */
+#solutions,#projects,#me{
+    margin-bottom: 2rem;
+}
+
+h1{
+    background: rgba(61, 239, 228, 0);
+    border-radius: 1.5rem;
+    box-shadow: 0 4px 30px rgba(0, 0, 0, 0.1);
+    backdrop-filter: blur(5.4px);
+    -webkit-backdrop-filter: blur(5.4px);
+    border: 1px solid rgba(61, 239, 228, 0.13); 
+    font-size: clamp(1.8rem,2.5rem,3rem);
+    padding: 1rem;
+    color: #000000;
+}
+
+h2{
+    font-size: clamp(1rem,1.7rem,2rem);
+}
+
+h3{
+    font-size: clamp(0.8rem,1.2rem,1.5rem);
+}
+
+h1,h3{
+    text-align: center;
+}
+
+
+/* div container is given 100% of viewport width 
+parent of all imgcontainer class*/
+.container{
+    flex-direction: row;
+    justify-content: center;
+    /* overflow: none; */
+    flex-wrap: wrap;
+    gap: 1rem;
+}
+.sectionHeader{
+    margin-top: 20px;
+    padding-bottom: 20px;
+}
+
+.aboutMeContainer,.container{
+    display: flex; 
+    flex-direction: row;
+    align-items: center;
+    width: 100%;  
+    height: auto;
+    padding: 1rem 1rem 1rem 1rem;
+    /* From https://css.glass */
+    background: rgba(61, 239, 228, 0);
+    border-radius: 1.5rem;
+    box-shadow: 0 4px 30px rgba(0, 0, 0, 0.1);
+    backdrop-filter: blur(5.4px);
+    -webkit-backdrop-filter: blur(5.4px);
+    border: 1px solid rgba(61, 239, 228, 0.13);
+}
+
+.imgcontainer{
+    /* padding: 1rem 1rem 1rem 1rem; */
+    text-align: center;
+    max-width: 20rem;
+    /* background-color: #C8EBFA; */
+    /* margin-left: 1rem;
+    margin-right: 1rem; */
+    /* border-radius: 1rem; */
+    
+}
+
+/* image tags are givin fixed width and height aspect */
+img{
+    max-width: 20rem;
+    width: 20rem;
+    height: auto;
+    aspect-ratio: 1/1;
+    object-fit: cover;
+    border-radius: 1rem;
+}
+
+.projectDescription{
+    font-size: 1rem;
+}
+
+.aboutMeContainer{
+    justify-content: space-evenly;
+}
+
+.myDescriptionsContainer{
+    display: grid;
+    gap: 1.5rem;
+    grid-template-columns: 25rem 25rem;
+    grid-template-rows: 15rem 15rem;
+}
+
+/* apply to each individual grid element */
+.education,.reason,.hobbies,.featuredPost,.memo,.imgcontainer{
+    border-radius: 1rem;
+    text-align: center;
+    padding: 1rem;
+    background: rgba(200, 235, 250, 0.67);
+    border-radius: 16px;
+    box-shadow: 0 4px 30px rgba(0, 0, 0, 0.1);
+    backdrop-filter: blur(1.6px);
+    -webkit-backdrop-filter: blur(1.6px);
+    border: 1px solid rgba(200, 235, 250, 0.31);
+}
+
+.aboutMeText{
+    font-size: 1rem;
+}
+.myImage{
+    border-radius: 1rem;
+    width: 20rem;
+    height: 20rem;
+}
+
+.myImageDiv{
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    /* background-color: bisque; */
+    row-gap: 1rem;
+    width: 40%;
+    height: auto;
+    padding: 1rem 1rem 1rem 1rem;
+    border-radius: 1rem;
+    /* From https://css.glass */
+
+}
+
+.memo{
+    display: flex;
+    flex-wrap: wrap;
+    text-align: center;
+    width: fit-content;
+}
+
+
+
+footer{
+    
+    margin-top: 5rem;
+    text-align: center;
+    font-size: 70%;
+    
+    line-height: 10%;
+    width: 100%;
+    /* From https://css.glass */
+    background: rgba(61, 239, 228, 0);
+    border-radius: 16px;
+    box-shadow: 0 4px 30px rgba(0, 0, 0, 0.1);
+    backdrop-filter: blur(5.4px);
+    -webkit-backdrop-filter: blur(5.4px);
+    border: 1px solid rgba(61, 239, 228, 0.13);
+}
+
+hr{
+    width: 25%;
+    height: .006rem;
+    background-color: white;
+}
+
+.form{
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    row-gap: 1rem; 
+}
+
+#sentDiv{
+    display: none;
+}
+
+input,textarea{
+    border-radius: .5rem;
+    border-color: black;
+    padding: .5rem;
+    background-color: beige;
+}
+
+input{
+    height: 20px;
+}
+
+p{
+    text-wrap: balance;
+}
+
+/* margin auto used to center block elements horizontally*/
+#contactSection{
+    width: fit-content;
+    height:max-content;
+    margin: auto;
+}
+
+button{
+    border-radius: .5rem;
+    width:5rem;
+    height: 2rem;
+    margin-bottom: 1rem;
+}
+
+
+/* small devices (600px and up) */
+@media only screen and (max-width: 600px) {
+    .sections{
+        width: 100%;
+        height: 100%; 
+        background-color: transparent;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        margin: auto;
+    }
+    .aboutMeContainer,.container{
+    padding-top: 1rem;
+    padding-left: 1rem;
+    padding-right: 1rem;
+    padding-bottom: 1rem;
+    margin-bottom: 2rem;
+    }
+    .container,.aboutMeContainer,.myDescriptionsContainer,.myImageDiv{
+        display: flex; 
+        flex-direction: column;
+        align-items: center;
+        row-gap: 1rem;
+        width: fit-content;
+    }
+    .featuredPost{
+        display: none;
+    }
+    .myImageDiv{
+        max-width: 20rem;
+    }
+    img{
+        max-width: 16rem;
+    }
+    .imgcontainer,.myDescriptionsContainer{
+        max-width: 18rem;
+    }
+}
+
+/* For devices with a minimum width of 768px (Medium) */
+@media only screen and (max-width: 1500px) {
+    .sections{
+        width: 100%;
+        height: 100%; 
+        background-color: transparent;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        margin: auto;
+    }
+    .aboutMeContainer,.container{
+    padding-top: 1rem;
+    padding-left: 1rem;
+    padding-right: 1rem;
+    padding-bottom: 1rem;
+    margin-bottom: 2rem;
+    }
+    .aboutMeContainer{
+        gap:1rem;
+    }
+    .container,.aboutMeContainer,.myDescriptionsContainer,.myImageDiv{
+        display: flex; 
+        flex-direction: row;
+        flex-wrap: wrap;
+        align-items: center;
+        row-gap: 1rem;
+        width: fit-content;
+    }
+    .featuredPost{
+        display: none;
+    }
+    .myImageDiv{
+        max-width: 20rem;
+    }
+    img{
+        max-width: 16rem;
+    }
+    .imgcontainer,.myDescriptionsContainer{
+        max-width: 18rem;
+    }
+
+
+}
+
