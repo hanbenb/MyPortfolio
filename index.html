@@ -6,7 +6,6 @@
         <meta name="description" content="Online software developer portfolio">
         <meta name="author" content="Hannah Brown">
         <meta name="viewport" content="width=device-width, initial-scale=1.0">
-        <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-yEPZ7jP9S0QKiUQ0m3jjsO4ProIW7wvR9gXkI7JOGa2XVsw53Yke2bsdkBbjmmiX" crossorigin="anonymous">
         <title>Hannah B. Portfolio</title>
         <link rel="stylesheet" href="style.css">
     </head>
@@ -96,9 +95,8 @@
                     <img src="Images/book.png" alt="This is an example">
                     <div class="projectDetails">
                         <h2 class="projectName">My Bookshelf</h2>
-                        <p class="projectDescription">A personal online bookshelf for me to share with fellow book lovers, spark conversation, and receive recommendations.<br><br>
-                            <a href="https://shelved-by-hanb.vercel.app">Hannah's bookshelf</a></p>
-                        <button type="button" class="btn text-nowrap" data-bs-toggle="modal" data-bs-target="#project1">Project Description</button>
+                        <p class="projectDescription">I would love any recommendations.<br><br><a href="https://shelved-by-hanb.vercel.app">Hannah's bookshelf</a></p>
+
                     </div>
                 </div>
                 <!-- <div class="imgcontainer">
@@ -143,51 +141,11 @@
                 </div>
             </div>
         </section> -->
-        <div class="modal fade" tabindex="-1" id="project1">
-            <div class="modal-dialog modal-dialog-scrollable modal-dialog-centered">
-                <div class="modal-content">
-                <div class="modal-header">
-                    <h4 class="modal-title">Bookshelf Project Description</h4>
-                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
-                </div>
-                <div class="modal-body">
-                    <h5>Summary</h5> <!-- The summary answers what the project does, who it is for, and whether it is finished, in plain language with no jargon.  -->
-                    <p>My personal bookshelf displays my curated reading list from a static JSON file, which keeps the site fast and simple. However, I wanted visitors to be able to recommend books and see their additions appearin real time without building and maintaining a custom backend server</p>
-                    <br>
-                    <h5>Approach</h5> <!-- The deep-read section answers how you built it and why you made the decisions you made, including at least one real tradeoff and what you would change with more time. 
-                    
-                    List the skills each project was actually built to prove. Your todo app proves CRUD and state management. Your weather app proves third-party API integration. Write these down; they are the reusable part.
-                    -->
-                    <p>I used React to render the books and the shelves. My personal bookshelf pulls from a static JSON file that holds all the data needed for the book covers and synopses, while the recommendation shelf is powered by visitor submissions.
-                    I did not want to build a custom backend service, yet I knew I needed a database that allowed anonymous row creation to store book recommendations. Through research, I found that Supabase had all the tools I needed to let anonymous users create and view rows in my table. To add a book, a visitor uses the in app search bar to query the Open Library API directly. Only after they select the book they want and press the Recommend button does the client write that book's data to Postgres. From there, the WebSocket channel pushes the new row to all active sessions, updating React state and displaying the book on the shelf in real time.
-                    Because the database is accessed directly from the browser using the public anon key, I locked down the table with Row Level Security (RLS) by enabling SELECT and INSERT policies strictly for the anon role while blocking UPDATE and DELETE operations.</p>
-                    
-                    <br>
-                    <h5>What I would change</h5>
-                    <p>I would polish the UI design by replacing the solid color book spines with the actual book spine art.</p>
-                    <br>
-                    <p class="projectDescription">Feel free to take a look through <a href="https://shelved-by-hanb.vercel.app">My Bookshelf</a></p>
-                </div>
-                <div class="modal-footer">
-                    <h6>Tech Stack</h6>
-                    <br>
-                    <div class="logoscontainer">
-                    <img class="logo img-fluid" src="Images/logos/css.svg" alt="This is an example">
-                    <img class="logo img-fluid" src="Images/logos/javascript.svg" alt="This is an example">
-                    <img class="logo img-fluid" src="Images/logos/React-icon.svg" alt="This is an example">
-                    <img class="logo img-fluid" src="Images/logos/Node.js_logo.svg" alt="This is an example">
-                    <img class="logo img-fluid" src="Images/logos/supabase-icon.svg" alt="This is an example">
-                    </div>
-                </div>
-                </div>
-            </div>
-        </div>
         <script src="script.js"></script>
-        <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/js/bootstrap.bundle.min.js" integrity="sha384-WyOxWvTyr1QaMPfiPJSv76iReVthorl5uWlFtZPyK0IEB0hGzo9y5Bp9mYanr8Bu" crossorigin="anonymous"></script>
     </body>
     <footer>
         <p class="footerText"> &#xA9; 2026 Hannah B.</p>
         <hr>
-        <p class="footerText"> Based in Canada</p>
+            <p class="footerText"> Based in Canada</p>
     </footer>
 </html>
